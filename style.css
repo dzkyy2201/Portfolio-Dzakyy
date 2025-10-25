@@ -231,10 +231,13 @@ footer {
 }
 
 .typing {
-    border-right: 2px solid #00d9ff;
-    white-space: nowrap;
-    overflow: hidden;
+    border-right: 2px solid #333;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  animation: blink 0.7s infinite;
 }
+
 
 @media (max-width:768px) {
     header {

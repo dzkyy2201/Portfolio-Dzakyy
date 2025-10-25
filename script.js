@@ -1,15 +1,36 @@
-// Toggle menu untuk mobile
-const toggleButton = document.getElementById('toggleMenu');
-const menu = document.getElementById('menu');
+// Efek mengetik otomatis di bagian "Web Developer"
+const typingElement = document.querySelector(".typing");
+const words = ["Web Developer", "UI/UX Designer", "Front-End Developer"];
+let wordIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
 
-toggleButton.addEventListener('click', () => {
-  if (menu.style.display === 'flex') {
-    menu.style.display = 'none';
+function typeEffect() {
+  const currentWord = words[wordIndex];
+  const currentText = currentWord.substring(0, charIndex);
+  typingElement.textContent = currentText;
+
+  if (!isDeleting && charIndex < currentWord.length) {
+    charIndex++;
+    setTimeout(typeEffect, 100); // kecepatan mengetik
+  } else if (isDeleting && charIndex > 0) {
+    charIndex--;
+    setTimeout(typeEffect, 60); // kecepatan menghapus
   } else {
-    menu.style.display = 'flex';
-    menu.style.flexDirection = 'column';
+    if (!isDeleting) {
+      isDeleting = true;
+      setTimeout(typeEffect, 1000); // jeda sebelum hapus
+    } else {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      setTimeout(typeEffect, 200); // lanjut kata berikutnya
+    }
   }
-});
+}
+
+typeEffect();
+
+document.addEventListener("DOMContentLoaded", type);
 
 // Smooth scroll
 document.querySelectorAll('nav ul li a').forEach(anchor => {
